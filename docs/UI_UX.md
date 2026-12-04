@@ -6,14 +6,13 @@
 
 ## 1. Stabilized Design System Foundation (`frontend/`)
 
-- **Core Stack:** Next.js `14.2.35` (App Router), React `18.3.1`, TypeScript (`strict: true`), Tailwind CSS `3.4.14`, `geist` (`GeistSans` / `GeistMono`), Recharts, Lucide Icons, Motion (`14.14.0`).
+- **Core Stack:** Next.js `14.2.35` (App Router), React `18.3.1`, TypeScript (`strict: true`), Tailwind CSS `3.4.14`, `geist` (`GeistSans` / `GeistMono`), Recharts, Lucide Icons.
 - **Theme & Tokens (`globals.css`, `tailwind.config.ts`):**
   - **Nova OKLCH Palette** bridged for Tailwind v3 opacity modifiers (`color-mix(in oklch, var(...) calc(<alpha-value> * 100%), transparent)`), supporting Light & Dark modes via `ThemeToggle`.
   - **Semantic Fintech Palette:** Emerald `#059669` (`income`), Rose (`expense`), Slate (`#0F172A` / `#F8FAFC`), Indigo/Amber (`warning` / `upi`), strictly tabular monospace (`tabular-nums`) for INR figures via `formatINR` (`en-IN` Lakhs/Crores grouping) & `formatDate`.
 - **Installed UI Primitives (`frontend/src/components/ui/`, Verified on `/design-system`):**
   - **All 14 shadcn Nova primitives installed:** `card`, `badge`, `table`, `dialog`, `alert-dialog`, `sonner`, `select`, `tabs`, `sheet`, `progress`, `command`, `skeleton`, `calendar`, `tooltip` (plus supporting `button`, `input`, `textarea`, `input-group`).
-  - **Fintech domain components:** `KpiCard`, `BudgetBar`, `EmptyState`, `Sidebar`, `TopBar`.
-  - **Aceternity UI extras (`unintegrated` selectively available for landing/hero flair):** `FloatingDock`, `FloatingDockDemo`, `TextHoverEffect`, `BackgroundCubesGrid` — use selectively on `/` or marketing panels without cluttering dense financial tables.
+  - **Fintech domain components:** `KpiCard`, `BudgetBar`, `EmptyState`, `BrandLogo`, `SafeCubesBackground`, `Sidebar`, `TopBar`.
 
 ---
 

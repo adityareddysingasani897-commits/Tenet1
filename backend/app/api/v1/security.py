@@ -84,7 +84,7 @@ async def setup_two_factor_auth(ctx: WorkspaceContext = Depends(get_active_works
     await db.commit()
     return {
         "secret": secret,
-        "otpauth_url": pyotp.totp.TOTP(secret).provisioning_uri(name=ctx.user.email, issuer_name="UPI-Smart"),
+        "otpauth_url": pyotp.totp.TOTP(secret).provisioning_uri(name=ctx.user.email, issuer_name="FinSight"),
     }
 
 
@@ -137,7 +137,7 @@ async def export_all_user_data(
 
     export_payload = {
         "export_metadata": {
-            "app": "UPI-Smart",
+            "app": "FinSight",
             "workspace_id": ctx.workspace.id,
             "user_id": ctx.user.id,
             "exported_at": datetime.now(timezone.utc).isoformat(),
@@ -169,7 +169,7 @@ async def export_all_user_data(
         return Response(
             content=json.dumps(export_payload, indent=2),
             media_type="application/json",
-            headers={"Content-Disposition": f"attachment; filename=upi_smart_export_{ctx.user.id[:8]}.json"},
+            headers={"Content-Disposition": f"attachment; filename=finsight_export_{ctx.user.id[:8]}.json"},
         )
 
     output = io.StringIO()
@@ -190,7 +190,7 @@ async def export_all_user_data(
     return Response(
         content=output.getvalue(),
         media_type="text/csv",
-        headers={"Content-Disposition": f"attachment; filename=upi_smart_export_{ctx.user.id[:8]}.csv"},
+        headers={"Content-Disposition": f"attachment; filename=finsight_export_{ctx.user.id[:8]}.csv"},
     )
 
 

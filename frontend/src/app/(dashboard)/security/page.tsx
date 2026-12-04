@@ -43,7 +43,7 @@ export default function SecurityPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "upismart-dpdp-export.json";
+      a.download = "finsight-dpdp-export.json";
       a.click();
       URL.revokeObjectURL(url);
       toast.success("Downloaded personal data archive");

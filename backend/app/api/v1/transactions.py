@@ -430,6 +430,6 @@ async def export_transactions_csv(
         content=csv_data,
         media_type="text/csv",
         headers={
-            "Content-Disposition": f"attachment; filename=upi_smart_transactions_{datetime.now(timezone.utc).strftime('%Y%m%d')}.csv"
+            "Content-Disposition": f"attachment; filename=finsight_transactions_{datetime.now(timezone.utc).strftime('%Y%m%d')}.csv"
         },
     )

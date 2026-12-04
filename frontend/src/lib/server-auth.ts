@@ -1,10 +1,13 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import {
+  ACCESS_COOKIE,
+  CSRF_COOKIE,
+  REFRESH_COOKIE,
+  WORKSPACE_COOKIE,
+} from "@/lib/cookie-names";
 
-export const ACCESS_COOKIE = "upismart_access";
-export const REFRESH_COOKIE = "upismart_refresh";
-export const WORKSPACE_COOKIE = "upismart_ws";
-export const CSRF_COOKIE = "upismart_csrf";
+export { ACCESS_COOKIE, CSRF_COOKIE, REFRESH_COOKIE, WORKSPACE_COOKIE };
 
 export function getBackendApiBase(): string {
   const configured =

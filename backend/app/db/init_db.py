@@ -72,11 +72,11 @@ async def seed_default_data(db: AsyncSession) -> None:
         await db.commit()
 
     # Ensure default synthetic demo user + personal workspace + account exist
-    user_result = await db.execute(select(User).where(User.email == "demo@upismart.in"))
+    user_result = await db.execute(select(User).where(User.email == "demo@finsight.in"))
     user = user_result.scalars().first()
     if not user:
         user = User(
-            email="demo@upismart.in",
+            email="demo@finsight.in",
             hashed_password=get_password_hash("demo1234"),
             full_name="Aarav Sharma",
             role="personal",

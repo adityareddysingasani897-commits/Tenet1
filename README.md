@@ -28,7 +28,7 @@
 
 - **Frontend (`frontend/`):** Next.js `14.2.35` (App Router, `output: "standalone"`), React `18.3.1`, TypeScript `5.6.3` (`strict: true`), Tailwind CSS `3.4.14`, `Josefin Sans` (brand typography) + `Geist` (`geist/font`), shadcn/ui Base UI Nova (`@base-ui/react`), Recharts, Lucide Icons, Sonner, CMDK.
 - **Backend (`backend/`):** FastAPI, Uvicorn, SQLAlchemy 2 Async (`aiosqlite` / `asyncpg`), Alembic (`0001_round0_baseline` -> `0002_four_ws_money`), Pydantic v2, Argon2 (`passlib`), JWT (`python-jose`), Pandas, OpenPyXL, Scikit-learn (`TF-IDF + Logistic Regression`, statistical anomaly & recurring detectors).
-- **Database & Infra:** SQLite (`sqlite+aiosqlite:///./upi_smart.db`) for zero-Docker local development; PostgreSQL 16 + Redis 7 in `docker-compose.yml`.
+- **Database & Infra:** SQLite (`sqlite+aiosqlite:///./finsight.db`) for zero-Docker local development; PostgreSQL 16 + Redis 7 in `docker-compose.yml`.
 
 ---
 
@@ -86,3 +86,12 @@ npm run build
 | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Verified implementation status across all tasks |
 | [docs/TASKS.md](docs/TASKS.md) | Dependency graph and ordered implementation backlog (`T0.1`–`T7.x`) |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Chronological record of verified changes |
+
+---
+
+## License & Open-Source Acknowledgments
+
+- **License:** Released under the [MIT License](LICENSE).
+- **UI & Frontend Libraries:** Built with [Next.js](https://nextjs.org/), [React](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/) (`@base-ui/react`), [Lucide Icons](https://lucide.dev/), [Recharts](https://recharts.org/), [Sonner](https://sonner.emilkowal.ski/), and [CMDK](https://cmdk.paco.me/).
+- **Backend & ML Libraries:** Built with [FastAPI](https://fastapi.tiangolo.com/), [SQLAlchemy](https://www.sqlalchemy.org/), [Alembic](https://alembic.sqlalchemy.org/), [Pydantic](https://docs.pydantic.dev/), [scikit-learn](https://scikit-learn.org/), and [pandas](https://pandas.pydata.org/).
+- **Brand Mark:** Custom SVG mark in `backend/svg_logo.svg` and `frontend/src/components/ui/brand-logo.tsx`.

@@ -3,7 +3,7 @@
 ## Accepted Decisions (Phase 1 Stabilization — 2026-12-04)
 
 1. **Retain Existing Stack (`T0.2` / `T0.3`)**
-   - **Decision:** Keep Next.js `14.2.35`, React `18.3.1`, TypeScript, Tailwind CSS `3.4.14`, shadcn/ui Base UI Nova + Aceternity UI, FastAPI, SQLAlchemy 2 Async, and SQLite (local dev) / PostgreSQL 16 (production/Docker).
+   - **Decision:** Keep Next.js `14.2.35`, React `18.3.1`, TypeScript, Tailwind CSS `3.4.14`, shadcn/ui Base UI Nova, FastAPI, SQLAlchemy 2 Async, and SQLite (local dev) / PostgreSQL 16 (production/Docker).
    - **Rationale:** Preserves stabilized frontend builds and UI components without framework migration churn.
 
 2. **Isolate Missing `celery_worker` in `docker-compose.yml` (`T0.3`)**

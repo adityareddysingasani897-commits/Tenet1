@@ -25,7 +25,7 @@ def test_totp_secret_and_code_validation():
 def test_dpdp_export_compliance():
     export_payload = {
         "export_metadata": {
-            "app": "UPI-Smart",
+            "app": "FinSight",
             "compliance": "India Digital Personal Data Protection Act (DPDP Act 2023)",
             "user_id": "usr_test_1",
         },

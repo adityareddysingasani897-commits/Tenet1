@@ -49,5 +49,5 @@ stateDiagram-v2
 ---
 
 ## 3. Backup & Restore Procedure (Development & Postgres)
-- **Local SQLite (`backend/upi_smart.db`):** Stop FastAPI cleanly before copying `upi_smart.db` (or run `sqlite3 upi_smart.db ".backup 'backup.db'"`); restore by replacing the stopped DB file and verifying `alembic current`.
-- **PostgreSQL (`docker-compose.yml`):** Run `pg_dump -U postgres -d upi_smart > backup.sql` prior to schema migrations; test restore against an isolated DB before promoting.
+- **Local SQLite (`backend/finsight.db`):** Stop FastAPI cleanly before copying `finsight.db` (or run `sqlite3 finsight.db ".backup 'backup.db'"`); restore by replacing the stopped DB file and verifying `alembic current`.
+- **PostgreSQL (`docker-compose.yml`):** Run `pg_dump -U postgres -d finsight > backup.sql` prior to schema migrations; test restore against an isolated DB before promoting.

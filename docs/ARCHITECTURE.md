@@ -31,7 +31,7 @@ Fintech-2.0/
     └── src/
         ├── lib/utils.ts              # cn, formatINR, formatDate
         ├── components/layout/        # sidebar.tsx, topbar.tsx (local 4-mode switcher: Personal/Parent/Teen/Business)
-        ├── components/ui/            # 14 shadcn Nova primitives + custom KpiCard, BudgetBar, EmptyState, Aceternity UI
+        ├── components/ui/            # 14 shadcn Nova primitives + custom KpiCard, BudgetBar, EmptyState, BrandLogo, SafeCubesBackground
         └── app/                      # /, /design-system, /onboarding, and 10 (dashboard)/* mock-driven pages
 ```
 

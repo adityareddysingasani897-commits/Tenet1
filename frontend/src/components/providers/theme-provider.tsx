@@ -10,7 +10,7 @@ interface ThemeContextValue {
   setTheme: (next: ThemePreference) => void;
 }
 
-const THEME_STORAGE_KEY = "upi_smart_theme";
+const THEME_STORAGE_KEY = "finsight_theme";
 
 const ThemeContext = React.createContext<ThemeContextValue | null>(null);
 

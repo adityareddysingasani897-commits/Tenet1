@@ -54,7 +54,7 @@ export function BankCardsGrid({
       const a = document.createElement("a");
       const safeName = (acc.bank_name || "account").toLowerCase().replace(/[^a-z0-9]+/g, "_");
       a.href = url;
-      a.download = `upi_smart_${safeName}_statement.csv`;
+      a.download = `finsight_${safeName}_statement.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();

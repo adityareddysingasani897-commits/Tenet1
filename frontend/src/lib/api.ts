@@ -40,6 +40,8 @@ export interface SessionPayload {
   activeWorkspaceId: string | null;
 }
 
+import { CSRF_COOKIE } from "@/lib/cookie-names";
+
 export class ApiError extends Error {
   status: number;
   detail: string;
@@ -54,7 +56,7 @@ export class ApiError extends Error {
 
 function readCsrfCookie(): string | null {
   if (typeof document === "undefined") return null;
-  const prefix = "upismart_csrf=";
+  const prefix = `${CSRF_COOKIE}=`;
   const parts = document.cookie.split(";");
   for (const part of parts) {
     const trimmed = part.trim();

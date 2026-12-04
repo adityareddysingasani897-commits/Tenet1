@@ -3,11 +3,11 @@ from typing import List
 from pydantic import model_validator
 from pydantic_settings import BaseSettings
 
-INSECURE_DEFAULT_SECRET = "super-secret-jwt-encryption-key-for-upi-smart-production-minimum-32-chars"
+INSECURE_DEFAULT_SECRET = "super-secret-jwt-encryption-key-for-finsight-production-minimum-32-chars"
 
 
 class Settings(BaseSettings):
-    APP_NAME: str = "UPI-Smart"
+    APP_NAME: str = "FinSight"
     ENVIRONMENT: str = "development"
     DEBUG: bool = True
     PORT: int = 8000
@@ -20,11 +20,11 @@ class Settings(BaseSettings):
     # Defaults to SQLite for immediate local dev if PostgreSQL is not active
     DATABASE_URL: str = os.getenv(
         "DATABASE_URL",
-        "sqlite+aiosqlite:///./upi_smart.db",
+        "sqlite+aiosqlite:///./finsight.db",
     )
     SYNC_DATABASE_URL: str = os.getenv(
         "SYNC_DATABASE_URL",
-        "sqlite:///./upi_smart.db",
+        "sqlite:///./finsight.db",
     )
 
     REDIS_URL: str = os.getenv("REDIS_URL", "redis://localhost:6379/0")

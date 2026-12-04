@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### 2026-12-05 — Repository Hygiene, Branding Unification & Open-Source Attribution
+- **Scope:** Cleaned third-party UI registry extras, removed duplicate `* copy` documentation files, standardized remaining `UPI-Smart` / `upismart` code/config identifiers on **FinSight**, and added MIT `LICENSE` + open-source acknowledgments.
+- **Changed / Removed Files:**
+  - Removed unused third-party registry files (`frontend/src/components/floating-dock-demo.tsx`, `frontend/src/components/ui/{floating-dock,text-hover-effect,background-cubes-grid}.tsx`) and `@aceternity` registry config from `frontend/components.json`.
+  - Replaced `frontend/src/components/ui/safe-cubes-bg.tsx` with a lightweight, dependency-free SVG/CSS isometric ambient backdrop and removed unused `@tabler/icons-react`, `motion`, `three`, and `@types/three` packages from `frontend/package.json`.
+  - Removed duplicate `* copy.md` files and `docs copy/` directory.
+  - Standardized cookie names (`frontend/src/lib/cookie-names.ts`), theme storage (`finsight_theme`), CSV/JSON export filenames, backend defaults (`backend/app/core/config.py`, `backend/app/db/init_db.py`, `backend/alembic.ini`), `.env.example`, `docker-compose.yml`, `DEMO.md`, and docs on **FinSight**.
+  - Added root `LICENSE` (MIT) and `License & Open-Source Acknowledgments` section in `README.md`.
+  - Constrained `opentelemetry-api<1.46.0` in `backend/requirements.txt` to avoid FastAPI `0.165.1` ASGI telemetry `get_logger()` incompatibility with `opentelemetry-api 1.46.0`.
+- **Verification:** `tsc --noEmit` (exit 0), `npm run lint` (exit 0, 0 warnings), `npm run build` (exit 0, 62/62 static + 10 dynamic BFF routes), `compileall` (exit 0), and `pytest -v` (**31 passed**).
+
 ### 2026-12-04 — UI Redesign: Obsidian Jade-Teal Palette & 3-Column Bento Home Dashboard
 - **Scope:** Pure UI/UX redesign of the global theme palette, TopBar/collapsible Sidebar shell, authenticated Personal Home dashboard (`/dashboard`), and public landing page (`/`) without altering any backend APIs, workspace isolation, RBAC, or existing features.
 - **Changed / Added Code Files:**

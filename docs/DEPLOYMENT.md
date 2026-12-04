@@ -7,7 +7,7 @@
 ## 1. Local & Containerized Environments (Verified Baseline)
 
 ### Option A: Zero-Docker Local Dev (Verified on Windows 11, Python `3.13.7`, Node `v24.18.0`)
-- **Backend:** `backend/.venv` + SQLite (`DATABASE_URL=sqlite+aiosqlite:///./upi_smart.db`), `uvicorn app.main:app --host 127.0.0.1 --port 8000`
+- **Backend:** `backend/.venv` + SQLite (`DATABASE_URL=sqlite+aiosqlite:///./finsight.db`), `uvicorn app.main:app --host 127.0.0.1 --port 8000`
 - **Frontend:** `frontend/` + `npm ci` + `npm run dev` (or `npm run build && npm run start`)
 - **Windows OneDrive Note:** Clear `frontend/.next` before starting `next dev` if OneDrive Files On-Demand reparse attributes trigger `EINVAL: invalid argument, readlink`.
 
@@ -21,7 +21,7 @@
 ## 2. Proposed Cloud Deployment Topology (Target Production/Demo)
 
 1. **Frontend:** Vercel (`frontend/` root directory, Node 20/22 LTS, `npm ci && npm run build`, `output: "standalone"` compatible with containers too).
-   - Required env: `NEXT_PUBLIC_API_URL=https://<api-domain>/api/v1`, `NEXT_PUBLIC_WS_URL=wss://<api-domain>/api/v1`, `NEXT_PUBLIC_APP_NAME=UPI-Smart`.
+   - Required env: `NEXT_PUBLIC_API_URL=https://<api-domain>/api/v1`, `NEXT_PUBLIC_WS_URL=wss://<api-domain>/api/v1`, `NEXT_PUBLIC_APP_NAME=FinSight`.
 2. **Backend API & WebSockets:** Railway / Render / Fly.io containerized `backend/Dockerfile` (`uvicorn app.main:app --host 0.0.0.0 --port $PORT`, single worker or Redis-backed WS pub/sub if scaling >1 replica so WebSocket notifications reach all connected tabs).
 3. **Database:** Managed PostgreSQL 16 (Supabase Postgres / Neon / RDS) with **dedicated isolated demo DB** (never reset/seed a shared DB containing user data).
 

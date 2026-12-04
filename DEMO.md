@@ -1,6 +1,6 @@
-# UPI-Smart: 5-Minute Live Demo Click-Through Script
+# FinSight: 5-Minute Live Demo Click-Through Script
 
-Follow this step-by-step walkthrough script for a 5-minute live demo of **UPI-Smart**.
+Follow this step-by-step walkthrough script for a 5-minute live demo of **FinSight**.
 
 ---
 

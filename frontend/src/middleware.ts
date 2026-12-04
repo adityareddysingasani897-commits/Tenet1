@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ACCESS_COOKIE, REFRESH_COOKIE } from "@/lib/cookie-names";
 
 const PROTECTED_PREFIXES = [
   "/dashboard",
@@ -35,8 +36,8 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const hasAccess = Boolean(request.cookies.get("upismart_access")?.value);
-  const hasRefresh = Boolean(request.cookies.get("upismart_refresh")?.value);
+  const hasAccess = Boolean(request.cookies.get(ACCESS_COOKIE)?.value);
+  const hasRefresh = Boolean(request.cookies.get(REFRESH_COOKIE)?.value);
 
   if (!hasAccess && !hasRefresh) {
     const loginUrl = new URL("/login", request.url);

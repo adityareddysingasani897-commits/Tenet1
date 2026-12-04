@@ -54,7 +54,7 @@ async function main() {
   });
 
   const ts = Date.now();
-  const testEmail = `e2e_${ts}@upismart.in`;
+  const testEmail = `e2e_${ts}@finsight.in`;
   const testPass = "Str0ngPass!2026";
   const newPass = "N3wStr0ngPass!2026";
 
@@ -280,8 +280,8 @@ async function main() {
               document.cookie
                 .split(";")
                 .map((c) => c.trim())
-                .find((c) => c.startsWith("upismart_csrf="))
-                ?.slice("upismart_csrf=".length) || ""
+                .find((c) => c.startsWith("finsight_csrf="))
+                ?.slice("finsight_csrf=".length) || ""
             ),
           },
           body: JSON.stringify({
@@ -312,7 +312,7 @@ async function main() {
     const alienPage = await alienCtx.newPage();
     await alienPage.goto(`${BASE_URL}/register`, { waitUntil: "networkidle" });
     await alienPage.locator('input[type="text"]').first().fill("Alien User");
-    await alienPage.locator('input[type="email"]').fill(`alien_${ts}@upismart.in`);
+    await alienPage.locator('input[type="email"]').fill(`alien_${ts}@finsight.in`);
     const apw = alienPage.locator('input[type="password"]');
     await apw.nth(0).fill(testPass);
     await apw.nth(1).fill(testPass);
@@ -369,8 +369,8 @@ async function main() {
     // 14. Logout, JTI revocation & post-logout route blocking
     console.log("14. Testing logout, JTI token revocation & post-logout route block...");
     const cookies = await ctx.cookies();
-    const accessCookie = cookies.find((c) => c.name === "upismart_access");
-    assert(accessCookie && accessCookie.value, "Found HttpOnly upismart_access cookie before logout");
+    const accessCookie = cookies.find((c) => c.name === "finsight_access");
+    assert(accessCookie && accessCookie.value, "Found HttpOnly finsight_access cookie before logout");
 
     await page.locator('button[aria-label="Open profile menu"]').click();
     await page.getByRole("button", { name: /Logout/i }).first().click();

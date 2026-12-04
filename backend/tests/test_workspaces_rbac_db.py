@@ -433,7 +433,7 @@ def test_alembic_migration_preserves_existing_records(tmp_path):
     conn = sqlite3.connect(mig_db)
     conn.execute(
         "INSERT INTO users (id, email, hashed_password, full_name, role, is_active, is_verified, is_totp_enabled, created_at, updated_at) "
-        "VALUES (?, 'legacy@upismart.in', ?, 'Legacy User', 'personal', 1, 1, 0, ?, ?)",
+        "VALUES (?, 'legacy@finsight.in', ?, 'Legacy User', 'personal', 1, 1, 0, ?, ?)",
         (uid, get_password_hash("demo1234"), now_iso, now_iso),
     )
     conn.execute(

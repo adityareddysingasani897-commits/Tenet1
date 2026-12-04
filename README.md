@@ -1,97 +1,77 @@
-# FinSight — Intelligent Financial Management Ecosystem
+FinSight – AI-Driven Finance Platform
+FinSight is a financial platform comprising four distinct areas (Personal, Minor, Parent and Business) and utilises a Next.js 14 App Router front-end, same-origin HttpOnly cookies based BFF authentication, a FastAPI asynchronous back-end, Alembic controlled BigInteger (paise) ledger database and AI financial analytics.
+Disclaimer
 
-**FinSight** is an AI-powered financial management platform built across **four isolated workspaces**—**Personal Finance**, **Minor Finance**, **Parent Finance**, and **Business Finance**—using a Next.js 14 App Router frontend, same-origin `HttpOnly` cookie BFF auth layer, FastAPI async backend, Alembic-managed integer minor-unit (`BigInteger` paise) ledgers, and deterministic ML financial intelligence.
+All bank, UPI and Minor financial systems utilise test INR and mock payment functionality. There is no interface to or movement of real money or banking infrastructure.
+Functionalities
+Area	Audience	Functionality
 
-> **Simulation Notice:** All banking feeds, UPI references, and Minor payment approvals operate on **synthetic INR demo data** and **simulated payment workflows**. No live banking rails or real money transfers are connected.
+Personal	Earner	Overview screen (including Recurring Payments, collapsible Banks account summary and fluid chart, Account cards [CSV download], and Taggable Recent Transactions); plus multi-account, budget and target features
+Minor	Teen/Dependent	Parental association (parent_minor_links); Allowance, expenditure limits and savings targets. Plus limited request for authorisation
+Parent	Parent/Guardian	Control of associated Minors’ accounts. Plus allowance, expenditure limit and block-list definition. And variable authorisation limits (default: ₹3000 / 300000 paise)
+Business	MSME/Kirana proprietor	Separate business accounts. Plus business payments, sales, stock, GST invoices, P&L reporting and 30, 60 and 90 day cash flow projections.
+Authentication
+Mobile + 6-Digit OTP
+UPI-inspired login and registration. Mobile numbers are 10 digits long and start with +91. OTPs are generated and validated via /api/v1/auth/otp/{request,verify-login,verify-register} endpoints using HMAC-SHA256 signing. Single-use tokens are non-replayable (revoked_tokens). HttpOnly cookie and CSRF BFF session management is used (no JWTs stored in browser).
+Local / Test OTP Function
+As live SMS services are not interfaced to during local testing, an otp_delivery_mode of “in_app_demo” is issued. The 6-digit OTP is then displayed in an on-screen SMS validation band. An Auto-fill utility is also provided. For ENVIRONMENT=production, demo_otp is disabled and connection to an SMS service becomes mandatory.
+Fast Login
+Navigate to /login. Log in using pre-populated mobile number 9876543210 (or register a new 10-digit mobile number at /register). Validate your OTP and then access /dashboard.
+Back-end Role-Based Access Control & Separation
+All APIs require validation of current area affiliation (get_active_workspace_context), role entitlements and parent-minor associations.
+Precise Financial Calculations
+Financial values are always calculated using Python and SQL BigInteger paise (amount_minor) and Decimal (ROUND_HALF_UP) types. Floating point or AI-derived calculations are never used.
+Tools
+Front-end (frontend/)
 
----
-
-## Core Capabilities & Four Workspaces
-
-| Workspace | Target Persona | Key Capabilities |
-|---|---|---|
-| **Personal Finance** | Individual earner | Bento overview (Recurring Payments calendar, toggleable Banks balance & smooth area chart, Account cards with CSV export, Recent Transactions with inline tagging), multi-account tracking, budgets & goals |
-| **Minor Finance** | Teen / Dependent | Explicit parent workspace linking (`parent_minor_links`), digital allowance tracking, spending caps, savings goals, and restricted approval requests |
-| **Parent Finance** | Parent / Guardian | Manage multiple linked minor accounts, configure allowances/limits/blocklists, and enforce configurable approval thresholds (default **₹3,000** / `300000` paise) |
-| **Business Finance** | MSME / Kirana owner | Strictly isolated business accounts, transactions, sales, inventory, GST invoicing, P&L analysis, and 30/60/90-day cash-flow forecasting |
-
-### Authentication & Security
-- **Mobile Number + 6-Digit OTP Flow:** UPI-style `/login` and `/register` authentication using Indian 10-digit mobile numbers (`+91`), HMAC-SHA256 signed OTP challenges (`/api/v1/auth/otp/{request,verify-login,verify-register}`), single-use replay prevention (`revoked_tokens`), and `HttpOnly` cookie + CSRF BFF session handling (zero JWTs in `localStorage`).
-  - **How OTP Works in Local / Demo Mode:** Because external SMS gateways are not connected in local development, requesting an OTP returns `otp_delivery_mode: "in_app_demo"` and renders the server-generated 6-digit OTP inside an on-screen SMS verification banner (with an **Auto-fill** helper). In `ENVIRONMENT=production`, `demo_otp` is suppressed and an SMS provider integration is required.
-  - **Quick Demo Sign-In:** Visit `/login` with seeded mobile number `9876543210` (or register any new 10-digit mobile number at `/register`) to verify OTP and enter `/dashboard`.
-- **Server-Side RBAC & Isolation:** Every API endpoint enforces active workspace membership (`get_active_workspace_context`), role permissions, and explicit `parent_minor_links` authorization.
-- **Exact Money Math:** Balances and monetary totals use `BigInteger` paise (`amount_minor`) and `Decimal` (`ROUND_HALF_UP`) in Python/SQL—never floating-point arithmetic or LLM-computed math.
-
----
-
-## Technology Stack
-
-- **Frontend (`frontend/`):** Next.js `14.2.35` (App Router, `output: "standalone"`), React `18.3.1`, TypeScript `5.6.3` (`strict: true`), Tailwind CSS `3.4.14`, `Josefin Sans` (brand typography) + `Geist` (`geist/font`), shadcn/ui Base UI Nova (`@base-ui/react`), Recharts, Lucide Icons, Sonner, CMDK.
-- **Backend (`backend/`):** FastAPI, Uvicorn, SQLAlchemy 2 Async (`aiosqlite` / `asyncpg`), Alembic (`0001_round0_baseline` -> `0002_four_ws_money`), Pydantic v2, Argon2 (`passlib`), JWT (`python-jose`), Pandas, OpenPyXL, Scikit-learn (`TF-IDF + Logistic Regression`, statistical anomaly & recurring detectors).
-- **Database & Infra:** SQLite (`sqlite+aiosqlite:///./finsight.db`) for zero-Docker local development; PostgreSQL 16 + Redis 7 in `docker-compose.yml`.
-
----
-
-## Local Development Setup
-
-### 1. Backend (`FastAPI` + SQLite)
-```bash
+Next.js 14.2.35 (App Router, standalone output type), React 18.3.1, TypeScript 5.6.3 (strict mode enabled), Tailwind CSS 3.4.14. Plus brand font Josefin Sans and geist/font Geist. shadcn/ui Base UI Nova (@base-ui/react). Plus Recharts, Lucide Icons, Sonner and CMDK.
+Back-end (backend/)
+FastAPI. Uvicorn. SQLAlchemy 2 Async (aiosqlite and/or asyncpg). Alembic (0001_round0_baseline → 0002_four_ws_money). Pydantic v2. Argon2 (passlib). JWT (python-jose). Plus Pandas, OpenPyXL, Scikit-learn (TF-IDF and Logistic Regression models, plus statistical outlier and recurrence detection).
+Database & Infrastructure
+SQLite (sqlite+aiosqlite:///./finsight.db) for Docker-free local testing. And PostgreSQL 16 and Redis 7 (docker-compose.yml).
+Local Testing
+1. Back-end (FastAPI + SQLite)
 cd backend
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-# Configure backend/.env from ../.env.example (set SECRET_KEY and SQLite DATABASE_URL)
+Populate backend/.env from ../.env.example (define SECRET_KEY and SQLite DATABASE_URL)
 .venv/bin/python -m alembic upgrade head
 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8002
-```
-- Health: `http://127.0.0.1:8002/health` | Ping: `http://127.0.0.1:8002/api/v1/ping` | OpenAPI: `http://127.0.0.1:8002/docs`
-
-### 2. Frontend (`Next.js 14`)
-```bash
+Health: http://127.0.0.1:8002/health. Ping: http://127.0.0.1:8002/api/v1/ping. OpenAPI: http://127.0.0.1:8002/docs
+2. Front-end (Next.js 14)
 cd frontend
 npm ci
-# Set NEXT_PUBLIC_API_URL=http://127.0.0.1:8002/api/v1 and BACKEND_INTERNAL_URL=http://127.0.0.1:8002/api/v1 in frontend/.env.local
+Update frontend/.env.local to define NEXT_PUBLIC_API_URL=http://127.0.0.1:8002/api/v1 and BACKEND_INTERNAL_URL=http://127.0.0.1:8002/api/v1
 npm run dev
-```
-- App: `http://localhost:3000` (Demo mobile number: `9876543210` with on-screen dev OTP banner)
-
----
-
-## Verification Suite
-```bash
-# Backend checks
+App: http://localhost:3000. Test mobile number: 9876543210. On-screen test OTP display available.
+Testing
+# Back-end
 cd backend
 .venv/bin/python -m compileall -q app tests
 .venv/bin/python -m pytest -v
-
-# Frontend checks
+# Front-end
 cd frontend
 ./node_modules/.bin/tsc --noEmit
 npm run lint
 npm run build
-```
-
----
-
-## Documentation Index
-
-| Document | Purpose |
-|---|---|
-| [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Finalized P0/P1/P2 requirements, workspace features & measurable acceptance criteria |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Repository structure, 4-workspace architecture, approval flow & WebSocket notifications |
-| [docs/DATABASE.md](docs/DATABASE.md) | ORM inventory, 4-workspace ER model, minor-unit money & Alembic migrations |
-| [docs/API.md](docs/API.md) | REST & WebSocket API contract |
-| [docs/AI_ENGINE.md](docs/AI_ENGINE.md) | Centralized AI architecture, explainability, confidence & Gemini guardrails |
-| [docs/UI_UX.md](docs/UI_UX.md) | Nova design system, 4-workspace UX flows, accessibility & component inventory |
-| [docs/SECURITY.md](docs/SECURITY.md) | 4-workspace permissions matrix, parent-minor authorization, RBAC & privacy controls |
-| [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Verified implementation status across all tasks |
-| [docs/TASKS.md](docs/TASKS.md) | Dependency graph and ordered implementation backlog (`T0.1`–`T7.x`) |
-| [docs/CHANGELOG.md](docs/CHANGELOG.md) | Chronological record of verified changes |
-
----
-
-## License & Open-Source Acknowledgments
-
-- **License:** Released under the [MIT License](LICENSE).
-- **UI & Frontend Libraries:** Built with [Next.js](https://nextjs.org/), [React](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/) (`@base-ui/react`), [Lucide Icons](https://lucide.dev/), [Recharts](https://recharts.org/), [Sonner](https://sonner.emilkowal.ski/), and [CMDK](https://cmdk.paco.me/).
-- **Backend & ML Libraries:** Built with [FastAPI](https://fastapi.tiangolo.com/), [SQLAlchemy](https://www.sqlalchemy.org/), [Alembic](https://alembic.sqlalchemy.org/), [Pydantic](https://docs.pydantic.dev/), [scikit-learn](https://scikit-learn.org/), and [pandas](https://pandas.pydata.org/).
-- **Brand Mark:** Custom SVG mark in `backend/svg_logo.svg` and `frontend/src/components/ui/brand-logo.tsx`.
+Information
+Document	Content
+docs/REQUIREMENTS.md	Stabilised P0/P1/P2 requirements, area functionalities and quantifiable acceptance criteria.
+docs/ARCHITECTURE.md	Code folder layout. 4-area system. Authorisation process. WebSocket alerts.
+docs/DATABASE.md	List of ORMs. 4-area entity relationship design. Minor currency unit. Alembic database migration logs.
+docs/API.md	REST and WebSocket API definition.
+docs/AI_ENGINE.md	Unified AI design. Explainability. Confidence. Gemini constraints.
+docs/UI_UX.md	Nova visual language. 4-area user experience. Accessibility. UI components.
+docs/SECURITY.md	4-area access control. Parent-minor association. Role-based access control. Data privacy.
+docs/PROJECT_STATUS.md	Confirmed progress against all project elements.
+docs/TASKS.md	Dependency map. Prioritised task list (T0.1-T7.x).
+docs/CHANGELOG.md	Ordered log of confirmed modifications.
+License & Open Source
+License
+MIT License.
+Front-end Tools
+Developed using Next.js, React, Tailwind CSS, shadcn/ui (@base-ui/react), Lucide Icons, Recharts, Sonner and CMDK.
+Back-end & AI Tools
+Developed using FastAPI, SQLAlchemy, Alembic, Pydantic, scikit-learn and pandas.
+Brand Logo
+Custom SVG logo defined in backend/svg_logo.svg and frontend/src/components/ui/brand-logo.tsx.
